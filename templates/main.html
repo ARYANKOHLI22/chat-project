@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="static/manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat PWA</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/websocket.js"></script>
+    <script src="static/js/main.js"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+   
+</head>
+<body>
+
+    <div id="square-container">
+        <div class="square sq-1"></div>
+        <div class="square sq-2"></div>
+        <div class="square sq-3"></div>
+        <div class="square sq-4"></div>
+        <div class="square sq-5"></div>
+        <div class="square sq-6"></div>
+        <div class="square sq-7"></div>
+    </div>
+    <div class="page">
+        <div class="sign-up login">
+            <div class="title s-t">Create Account</div>
+            <div class="title l-t">Log In</div>
+            <div class="inp-wr">
+                <label for="sign-user" class="label">Username:</label>
+                <input type="text" class="input" placeholder="Enter Username" name="" id="sign-user">
+            </div>
+            <div class="inp-wr">
+                <label for="sign-pass" class="label">Password:</label>
+                <input type="password" class="input" placeholder="Enter Password" name="" id="sign-pass">
+            </div>
+            <button class="ev-btn"><span class="sb-text">Sign Up</span><span class="lg-text">Log In</span></button>
+            <div class="inp-wr">
+                <div class="toggle" onclick="login_page(event)"><span class="lg-tg">New? Create Account</span><span class="sg-tg">Have an account? Log In</span></div>
+            </div>
+            
+        </div>
+    </div>
+    <div class="page hidden">
+        <div id="main-page">
+            <div class="chat-list">
+                <div id="chat-toggle" onclick="chatList_toggle(event)">
+                    <i class="bi bi-person-lines-fill" style="font-size: 1.2rem;color: #fff;"></i>
+                </div>
+                <div class="chat-header">
+                    <div class="cpage-toggle selected" onclick="chatList_page('0')">Open Chats</div>
+                    <div class="cpage-toggle" onclick="chatList_page('1')">Find</div>
+                </div>
+                <div class="chatl-pages">
+                    <div class="chatl-page">
+                        <div class="usrchat-list">
+                           
+                        </div>
+                    </div>
+                    <div class="chatl-page">
+                        <div class="usrchat-list">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-box">
+                <div id="logout" onclick="logout()"><i class="bi bi-box-arrow-right" style="color: rgb(24, 123, 216);font-size: 1.3rem;"></i>Logout</div>
+                 <div class="chat-display">
+                    <div class="chat-title"></div>
+                    <div class="chat-messages">
+                        <!-- <div class="message u1">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</div>
+                        <div class="message u2">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</div> -->
+                        
+                    </div>
+                    
+                 </div>
+                 <div class="chat-input-wr">
+                    <input class="chat-input" value="" id="chat-input-main" placeholder="Enter Message" type="text">
+                    <div id="send-message">
+                        <i class="bi bi-send-fill" style="font-size: 1.5rem; color: #fff;"></i>
+                    </div>
+                    
+                 </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
